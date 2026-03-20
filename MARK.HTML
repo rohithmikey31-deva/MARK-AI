@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jarvis Assistant</title>
+  <style>
+    body {
+      background: black;
+      color: cyan;
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: cyan;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JARVIS</h1>
+<button onclick="startListening()">🎤 Start Listening</button>
+<p id="output"></p>
+
+<script>
+function speak(text) {
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  window.speechSynthesis.speak(speech);
+}
+
+function startListening() {
+  let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+
+  recognition.onresult = function(event) {
+    let command = event.results[0][0].transcript;
+    document.getElementById("output").innerText = "You said: " + command;
+
+    if (command.includes("hello")) {
+      speak("Hello sir, how can I assist you?");
+    }
+    else if (command.includes("time")) {
+      let time = new Date().toLocaleTimeString();
+      speak("The time is " + time);
+    }
+    else if (command.includes("open youtube")) {
+      speak("Opening YouTube");
+      window.open("https://youtube.com");
+    }
+    else {
+      speak("I did not understand that.");
+    }
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
